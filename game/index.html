@@ -1,0 +1,57 @@
+<!-- game/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Meld</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #162433 0%, #0b111a 70%, #070b11 100%);
+      color: #f4ebd7;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    #game {
+      display: block;
+      width: min(1280px, calc(100vw - 24px));
+      height: auto;
+      max-height: calc(100vh - 56px);
+      aspect-ratio: 16 / 9;
+      background: #142736;
+      border: 2px solid #273f52;
+      border-radius: 12px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65), 0 0 28px rgba(230, 184, 92, 0.08);
+    }
+
+    #status {
+      margin: 0;
+      min-height: 1.4em;
+      padding: 0 16px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #96a6b8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p id="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
